@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body {
+  max-width: 1480px;
+  margin: auto;
+  padding: 0 18px;
+  color: #302723;
+  background: #fffcf8;
+  font: 16px/1.45 "Segoe UI", sans-serif;
+}
+h1 {
+  margin: 20px 0;
+  text-align: center;
+  font: normal clamp(32px, 5vw, 60px)/1.1 Georgia, serif;
+}
+h1 i { color: #a53246; }
+fieldset, .gallery, main { display: grid; gap: 12px; }
+fieldset { margin: 0; padding: 0; border: 0; grid-template-columns: 1fr 1fr; }
+legend, label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+label {
+  padding: 10px;
+  border-radius: 5px;
+  background: #f0e7df;
+  text-align: center;
+  cursor: pointer;
+}
+label:has(:checked) { background: #893447; color: white; }
+label:has(:focus-visible), a:focus-visible { outline: 3px solid #126c88; }
+article { overflow: hidden; border-radius: 6px; }
+article a { display: block; color: inherit; text-decoration: none; }
+article a:hover strong { text-decoration: underline; }
+img { display: block; width: 100%; aspect-ratio: 1.8; object-fit: cover; }
+.cal, article strong, article p { display: none; }
+footer { display: flex; flex-direction: column; margin: 20px 0; }
+footer a { color: #893447; }
+main:has(#pie:checked) article:not(.pie),
+main:has(#pastry:checked) article:not(.pastry),
+main:has(#roll:checked) article:not(.roll),
+main:has(#cake:checked) article:not(.cake),
+main:has(#cheese:checked) article:not(.cheese) { display: none; }
